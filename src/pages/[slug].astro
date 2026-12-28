@@ -22,20 +22,6 @@ const faqSchema = page.slug === "faq" ? {
       <button type="button" value="yes">同意分析</button>
       <button type="button" value="no">拒絕或撤回</button>
       <p role="status"></p>
-      <script is:inline>
-        const settings = document.getElementById("analytics");
-        const statusText = settings.querySelector("p");
-        try {
-          statusText.textContent = localStorage.getItem("beigang-ga4") === "yes" ? "分析已開啟" : "分析已關閉";
-          settings.addEventListener("click", (event) => {
-            if (!(event.target instanceof HTMLButtonElement)) return;
-            try {
-              localStorage.setItem("beigang-ga4", event.target.value);
-              location.reload();
-            } catch { statusText.textContent = "瀏覽器無法儲存變更。"; }
-          });
-        } catch { statusText.textContent = "無法讀取設定，分析已關閉。"; }
-      </script>
     </fieldset>
   )}
   <div slot="aside" class="aside-card"><h2>資料聲明</h2><p>營業、交通與活動可能臨時調整，以現場和主辦單位公告為準。</p></div>

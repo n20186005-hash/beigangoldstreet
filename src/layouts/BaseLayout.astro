@@ -47,18 +47,112 @@ const websiteSchema = {
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#9f2f24" />
     <script is:inline>
-      try {
-        if (localStorage.getItem("beigang-ga4") === "yes") {
+      (() => {
+        const id = "G-HXM22WWPKP";
+        const disable = "ga-disable-" + id;
+        window[disable] = true;
+        const production = ["https://beigangoldstreet.com", "https://www.beigangoldstreet.com"].includes(location.origin);
+        const key = "beigang-ga4";
+        const veto = key + "-veto";
+        let pageVeto = false;
+        let tag;
+
+        function report(message) {
+          const status = document.querySelector("#analytics [role=status]");
+          if (status) status.textContent = message;
+        }
+
+        function stop() {
+          window[disable] = true;
+          tag?.remove();
+          if (!production) return;
+          for (const name of ["_ga", "_ga_HXM22WWPKP"]) {
+            for (const domain of new Set(["", "; Domain=" + location.hostname, "; Domain=beigangoldstreet.com"])) {
+              try { document.cookie = name + "=; Max-Age=0; Path=/" + domain; } catch {}
+            }
+          }
+        }
+
+        function sync() {
+          if (pageVeto) return;
+          let allowed = false;
+          try {
+            if (sessionStorage.getItem(veto) === "no") {
+              stop();
+              report("此分頁已停用分析。無法永久儲存，請清除本站資料。");
+              return;
+            }
+            allowed = localStorage.getItem(key) === "yes";
+          } catch {
+            stop();
+            report("無法讀取設定，本頁分析已關閉。");
+            return;
+          }
+          if (!production || !allowed) {
+            stop();
+            report(production ? "分析已關閉" : "預覽環境不載入分析。");
+            return;
+          }
+          report("分析已開啟");
+          if (tag) {
+            if (window[disable]) location.reload();
+            return;
+          }
+          window[disable] = false;
           window.dataLayer = window.dataLayer || [];
           function gtag(){ window.dataLayer.push(arguments); }
           gtag("js", new Date());
-          gtag("config", "G-HXM22WWPKP", { allow_google_signals: false, allow_ad_personalization_signals: false });
-          const tag = document.createElement("script");
+          gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+          tag = document.createElement("script");
           tag.async = true;
-          tag.src = "https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP";
+          tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
           document.head.append(tag);
         }
-      } catch { /* Keep analytics off when storage is unavailable. */ }
+
+        function choose(value) {
+          if (value === "no") {
+            stop();
+            pageVeto = true;
+            try {
+              localStorage.setItem(key, "no");
+            } catch {
+              try {
+                sessionStorage.setItem(veto, "no");
+                report("此分頁已停用分析。無法永久儲存，請清除本站資料。");
+              } catch {
+                report("僅能保證本頁已停用分析。請清除本站資料，以免舊設定再次生效。");
+              }
+              return;
+            }
+            report("分析已關閉");
+            pageVeto = false;
+            try { sessionStorage.removeItem(veto); } catch {}
+            return;
+          }
+          try {
+            sessionStorage.getItem(veto);
+            localStorage.setItem(key, "yes");
+            sessionStorage.removeItem(veto);
+          } catch {
+            report("無法儲存同意，未變更分析設定。");
+            return;
+          }
+          pageVeto = false;
+          sync();
+        }
+
+        addEventListener("storage", event => {
+          if (event.key === key || event.key === null) sync();
+        });
+        addEventListener("pageshow", sync);
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelectorAll("#analytics button").forEach(button => {
+            button.addEventListener("click", () => choose(button.value));
+          });
+          sync();
+        });
+        sync();
+      })();
     </script>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
