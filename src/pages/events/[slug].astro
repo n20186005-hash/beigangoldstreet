@@ -10,9 +10,25 @@ const { event }=Astro.props;
   <h2>這個活動是什麼？</h2><p>{event.description}</p>
   <h2>遊客要怎麼準備？</h2><ol>{event.advice.map(item=><li>{item}</li>)}</ol>
   <h2>交通與停車怎麼處理？</h2><p>活動交通方案不是常態規則。請找到標有當年日期的主辦或縣府公告，再設定停車目的地。外圍停車加接駁通常比開進廟口穩妥。</p>
+  {event.slug === "pilgrimage-season" && (
+    <section class="stay" aria-labelledby="stay-title">
+      <h2 id="stay-title">想趁清晨逛老街，前一晚住哪裡？</h2>
+      <p>若首班車趕不上進香集合時間，可考慮住在中山路 146 號的朝聖飯店（Saint Art Hotel）。Trip.com 標示飯店距朝天宮約 130 公尺、北港老街約 390 公尺。遇到交管或隊伍經過，步行可能要繞路。</p>
+      <p>參拜、逛老街都不需訂房。透過下方連結訂房，本站可能獲得佣金。</p>
+      <a href={"https://www.trip.com/hotels/yunlin-hotel-detail-17361343/saint-art-hotel/?Allianceid=7974128&SID=339301950&trip_sub1=&trip_sub3=D22812876"} rel="sponsored noopener noreferrer" target="_blank">到 Trip.com 查房價與空房</a>
+    </section>
+  )}
   <h2>帶長輩或小孩適合嗎？</h2><p>可參加，但要避開鞭炮、陣頭與最密集的人潮。先約定集合點，把廁所、飲水和離場路線放在看表演之前。</p>
   <h2>下雨還會舉行嗎？</h2><p>宗教儀式與戶外展演對天候的處理不同，是否延期或調整必須看當日主辦公告，本站不自行推測。</p>
   <h2>資料來源與限制</h2><p>主要來源為<a href={event.source} target="_blank" rel="noopener">官方公開資訊</a>；下一屆資訊未公告前不會沿用往年日期。</p>
   <div slot="aside" class="aside-card"><h2>活動行前</h2><ul><li>日期是否為今年</li><li>管制時段與範圍</li><li>停車與接駁站</li><li>回程末班時間</li></ul></div><div slot="aside" class="aside-card"><h2>相關頁面</h2><p><a href="/parking/">停車指南</a><br/><a href="/transport/">大眾運輸</a><br/><a href="/toilets/">公廁位置</a></p></div>
 </GuideLayout>
+<style>
+  .stay { padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .stay > * + * { margin-top: 1rem; }
+  .stay p:last-of-type { font-size: .95rem; }
+  .stay a { display: flex; align-items: center; justify-content: center; width: min(100%, 320px); min-height: 64px; padding: 8px; background: var(--red); color: white; font: 700 18px/1.3 var(--sans); text-align: center; text-decoration: none; border-radius: var(--radius-sm); }
+  .stay a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  @media (max-width: 640px) { .stay a { width: 100%; } }
+</style>
 <style>.event-status{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}.event-status strong{font-size:.82rem}</style>

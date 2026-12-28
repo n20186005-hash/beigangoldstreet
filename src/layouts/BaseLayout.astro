@@ -46,13 +46,19 @@ const websiteSchema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#9f2f24" />
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
+      try {
+        if (localStorage.getItem("beigang-ga4") === "yes") {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){ window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", "G-HXM22WWPKP", { allow_google_signals: false, allow_ad_personalization_signals: false });
+          const tag = document.createElement("script");
+          tag.async = true;
+          tag.src = "https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP";
+          document.head.append(tag);
+        }
+      } catch { /* Keep analytics off when storage is unavailable. */ }
     </script>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}

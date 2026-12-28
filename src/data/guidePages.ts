@@ -98,7 +98,8 @@ export const guidePages: GuidePageData[] = [
     sections:[
       {title:"目前收集哪些資料？",paragraphs:["本站首發版本沒有登入、會員、留言、購物車或後端資料庫。一般內容頁不需要提供姓名、電話、電子郵件或精確位置。"]},
       {title:"第三方連結",paragraphs:["點擊 Google 地圖、官方網站、交通查詢或社群平台後，會受第三方自己的隱私政策與追蹤機制約束。"]},
-      {title:"網站分析",paragraphs:["若未來啟用 Cloudflare Web Analytics，會在此更新說明。本站不會把分析工具包裝成必要功能，也不因分析而要求登入。"]},
+      {title:"住宿推薦",paragraphs:["透過本站的 Trip.com 聯盟連結訂房，本站可能獲得佣金。連結含推薦來源代碼，點擊後 Trip.com 可使用 Cookie 記錄來源，訂房資料由平台依其隱私政策處理。"]},
+      {title:"網站分析",paragraphs:["Cloudflare Web Analytics 可用於彙整瀏覽量與網頁效能。Google Analytics 4 預設關閉，僅在你同意後載入，可能使用 Cookie 記錄瀏覽與互動。選擇會儲存在此瀏覽器，可隨時在本頁變更，不影響閱讀。"]},
       {title:"回報資料",paragraphs:["未來啟用修正信箱後，回報者應避免傳送身分證件、精確住址、未遮蔽車牌與他人臉部。"],links:[{label:"資料修正原則",href:"/corrections/"}]},
     ]
   },
