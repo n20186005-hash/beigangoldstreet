@@ -7,6 +7,7 @@ import MapExplorer from "../components/MapExplorer.astro";
   <PageHero title="北港旅遊地圖" eyebrow="INTERACTIVE MAP" description="先從推薦地點看懂北港的步行關係，再依需求切換景點、美食、停車與公廁，最後開啟外部導航前往。" tone="green" breadcrumbs={[{label:"首頁",href:"/"},{label:"地圖"}]}/>
   <section class="map-section section">
     <div class="container">
+      <p class="themes"><a href="/beigang-route-map/">北港五條主題路線圖 → 從老街步行圈到水林、口湖</a></p>
       <MapExplorer/>
 
       <section class="map-help" aria-labelledby="map-help-title">
@@ -24,6 +25,7 @@ import MapExplorer from "../components/MapExplorer.astro";
   </section>
 </BaseLayout>
 <style>
+  .themes { margin-bottom: 1rem; color: var(--red); font-weight: 800; text-decoration: underline; text-underline-offset: .25em; }
   .map-section { background: linear-gradient(180deg, rgba(255,250,242,.72), var(--bg-paper)); }
   .map-help { margin-top: clamp(4rem, 8vw, 7rem); padding-top: 2rem; border-top: 1px solid var(--border); }
   .map-help__intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }

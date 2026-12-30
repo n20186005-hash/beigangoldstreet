@@ -1,0 +1,26 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { nearby } from "../../data/nearby";
+
+export function getStaticPaths() {
+  return nearby.map(place => ({ params: { slug: place.slug }, props: { place } }));
+}
+const { place } = Astro.props;
+const route = "/beigang-route-map/#stop-" + place.stop;
+---
+<GuideLayout title={place.title} eyebrow="北港周邊半日遊" tone="green" description={place.description}
+  breadcrumbs={[{label:"首頁",href:"/"},{label:"北港路線圖",href:"/beigang-route-map/"},{label:place.title}]}>
+  <h2>到這裡看什麼？</h2>
+  <p>{place.see}</p>
+  <h2>車程與停留時間</h2>
+  <p>{place.access}</p>
+  <h2>行程怎麼調整？</h2>
+  <p>{place.tip}</p>
+  <p>查開放及服務資訊請見<a href={place.source}>{place.publisher}</a>。</p>
+  <p><a href={route}>回到北港路線圖第 {place.stop} 站</a></p>
+  <div slot="aside" class="aside-card">
+    <h2>設定目的地</h2>
+    <p>雲林縣{place.address}</p>
+    <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("雲林縣" + place.title)}>在 Google 地圖查看{place.title}</a>
+  </div>
+</GuideLayout>
